@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Area of a Triangle{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='works.css') }}">{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>Area of a Triangle</h1>
+    <p>Enter a base and height to see the triangle and compute its area</p>
+</section>
+
+<section class="card">
+    <div class="tri-layout">
+        <div class="tri-form">
+            <form action="/works/area/triangle" method="post" class="op-row" id="triangleForm">
+                <label for="base">Enter a base</label>
+                <input type="text" id="base" name="base" inputmode="decimal" autocomplete="off" value="{{ base or '' }}">
+                <label for="height">Enter a height</label>
+                <input type="text" id="height" name="height" inputmode="decimal" autocomplete="off" value="{{ height or '' }}">
+                <input type="submit" value="Compute">
+            </form>
+            <div id="errorMsg" class="error-msg">Please enter numbers only.</div>
+            {% if error %}
+            <div class="error-msg show">{{ error }}</div>
+            {% endif %}
+        </div>
+        <div class="tri-preview">
+            <svg id="triSvg" viewBox="0 0 200 200">
+                <polygon id="previewTri" points="100,170 100,170 100,170"></polygon>
+                <line id="baseLine" class="dim-line" x1="100" y1="170" x2="100" y2="170"></line>
+                <line id="heightLine" class="dim-line" x1="100" y1="170" x2="100" y2="170"></line>
+                <text id="baseLabel" class="dim-label" x="100" y="188"></text>
+                <text id="heightLabel" class="dim-label" x="104" y="140"></text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+{% if result is not none %}
+<section class="result">Area of the triangle: {{ result }}</section>
+{% endif %}
+
+<a class="back" href="/works-list">Back</a>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Live triangle preview + number-only validation
+    const baseInput = document.getElementById("base");
+    const heightInput = document.getElementById("height");
+    const errorMsg = document.getElementById("errorMsg");
+    const previewTri = document.getElementById("previewTri");
+    const baseLine = document.getElementById("baseLine");
+    const heightLine = document.getElementById("heightLine");
+    const baseLabel = document.getElementById("baseLabel");
+    const heightLabel = document.getElementById("heightLabel");
+
+    const MAX_DISPLAY = 140, BOTTOM_Y = 170, LEFT_X = 40, SOFT_K = 60;
+
+    function isValidNum(raw) {
+        return raw !== "" && raw !== "." && /^\d*\.?\d*$/.test(raw) && !isNaN(Number(raw)) && Number(raw) >= 0;
+    }
+
+    function clearPreview() {
+        previewTri.setAttribute("points", `${LEFT_X},${BOTTOM_Y} ${LEFT_X},${BOTTOM_Y} ${LEFT_X},${BOTTOM_Y}`);
+        [baseLine, heightLine].forEach(l => {
+            l.setAttribute("x1", LEFT_X); l.setAttribute("y1", BOTTOM_Y);
+            l.setAttribute("x2", LEFT_X); l.setAttribute("y2", BOTTOM_Y);
+        });
+        baseLabel.textContent = "";
+        heightLabel.textContent = "";
+    }
+
+    function updatePreview() {
+        const rawB = baseInput.value.trim();
+        const rawH = heightInput.value.trim();
+
+        if (rawB === "" && rawH === "") { errorMsg.classList.remove("show"); clearPreview(); return; }
+        if ((rawB !== "" && !isValidNum(rawB)) || (rawH !== "" && !isValidNum(rawH))) {
+            errorMsg.textContent = "Please enter numbers only.";
+            errorMsg.classList.add("show");
+            clearPreview();
+            return;
+        }
+        errorMsg.classList.remove("show");
+
+        const bVal = rawB === "" ? 0 : Number(rawB);
+        const hVal = rawH === "" ? 0 : Number(rawH);
+        const bScaled = bVal === 0 ? 0 : MAX_DISPLAY * bVal / (bVal + SOFT_K);
+        const hScaled = hVal === 0 ? 0 : MAX_DISPLAY * hVal / (hVal + SOFT_K);
+
+        const rightX = LEFT_X + bScaled;
+        const apexX = LEFT_X + bScaled / 2;
+        const apexY = BOTTOM_Y - hScaled;
+
+        previewTri.setAttribute("points", `${LEFT_X},${BOTTOM_Y} ${rightX},${BOTTOM_Y} ${apexX},${apexY}`);
+
+        baseLine.setAttribute("x1", LEFT_X); baseLine.setAttribute("y1", BOTTOM_Y + 14);
+        baseLine.setAttribute("x2", rightX); baseLine.setAttribute("y2", BOTTOM_Y + 14);
+        baseLabel.setAttribute("x", LEFT_X + bScaled / 2 - 10);
+        baseLabel.setAttribute("y", BOTTOM_Y + 30);
+        baseLabel.textContent = rawB !== "" ? "b = " + rawB : "";
+
+        heightLine.setAttribute("x1", rightX + 14); heightLine.setAttribute("y1", BOTTOM_Y);
+        heightLine.setAttribute("x2", rightX + 14); heightLine.setAttribute("y2", apexY);
+        heightLabel.setAttribute("x", rightX + 18);
+        heightLabel.setAttribute("y", BOTTOM_Y - hScaled / 2);
+        heightLabel.textContent = rawH !== "" ? "h = " + rawH : "";
+    }
+
+    baseInput.addEventListener("input", updatePreview);
+    heightInput.addEventListener("input", updatePreview);
+    updatePreview();
+
+    document.getElementById("triangleForm").addEventListener("submit", e => {
+        const rawB = baseInput.value.trim();
+        const rawH = heightInput.value.trim();
+        if (isValidNum(rawB) && isValidNum(rawH)) return;
+
+        e.preventDefault();
+        if (rawB === "" && rawH === "") errorMsg.textContent = "Please enter a base and a height.";
+        else if (rawB === "") errorMsg.textContent = "Please enter a base.";
+        else if (rawH === "") errorMsg.textContent = "Please enter a height.";
+        else errorMsg.textContent = "Please enter numbers only.";
+        errorMsg.classList.add("show");
+    });
+</script>
+{% endblock %}

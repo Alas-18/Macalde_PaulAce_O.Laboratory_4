@@ -1,0 +1,40 @@
+.profile { max-width: 720px; margin: 32px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
+.profile-header { display: flex; gap: 28px; align-items: center; background: #1f4d47; color: #fff; padding: 28px; }
+.profile-header .pic { width: 160px; height: 160px; border: 4px solid #f2c14e; flex-shrink: 0; cursor: zoom-in; }
+.profile-header h1 { margin: 0 0 6px; font-size: 2rem; }
+.profile-header p { margin: 0; color: #d6e6e3; }
+.profile-header .pic:focus-visible { outline: 3px solid #f2c14e; outline-offset: 2px; }
+
+.edit { background: #fff; color: #1f4d47; border: 1px solid #1f4d47; border-radius: 4px;
+    padding: 5px 14px; font: inherit; font-style: normal; cursor: pointer; }
+.edit:hover { background: #1f4d47; color: #fff; }
+.card dl { margin: 0; display: grid; grid-template-columns: 110px 1fr; row-gap: 14px; }
+.card dt { font-weight: bold; color: #1f4d47; }
+.card dd { margin: 0; overflow-wrap: anywhere; }
+.empty { color: #8a9795; font-style: italic; }
+
+.motto { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+    background: #fff8e6; border-left: 6px solid #f2c14e; padding: 20px 28px; font-style: italic; font-size: 1.15rem; }
+.motto .edit { flex-shrink: 0; font-size: 1rem; }
+
+dialog { border: 0; border-radius: 8px; padding: 24px; width: min(440px, 92vw); font-family: inherit; }
+dialog::backdrop { background: rgba(0,0,0,.55); }
+dialog h2 { margin: 0 0 16px; }
+dialog label { display: block; margin-bottom: 14px; font-weight: bold; color: #1f4d47; }
+dialog input, dialog textarea, dialog select { display: block; width: 100%; box-sizing: border-box;
+    margin-top: 4px; padding: 8px; font: inherit; font-weight: normal; color: #1f2d2b;
+    border: 1px solid #aab8b5; border-radius: 4px; background: #fff; }
+.actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; }
+.actions button { padding: 8px 16px; font: inherit; border-radius: 4px; cursor: pointer; border: 1px solid #1f4d47; }
+.actions .save { background: #1f4d47; color: #fff; }
+.actions .cancel { background: #fff; color: #1f4d47; }
+
+#zoom { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.85);
+    align-items: center; justify-content: center; z-index: 10; cursor: zoom-out; }
+#zoom.open { display: flex; }
+#zoom img { max-width: 92vw; max-height: 92vh; border-radius: 6px; }
+
+@media (max-width: 560px) {
+    .profile-header { flex-direction: column; text-align: center; }
+    .card dl { grid-template-columns: 90px 1fr; }
+}

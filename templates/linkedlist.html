@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Linked List{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='works.css') }}">{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>Linked List</h1>
+    <p>Lab Exercise 3 — insert, remove and search on a singly linked list</p>
+</section>
+
+{% if message %}
+<section class="result">{{ message }}</section>
+{% endif %}
+
+<section class="card">
+    <div class="card-head">
+        <h2>Current list</h2>
+        <form method="post" style="margin:0">
+            <input type="hidden" name="action" value="reset">
+            <button type="submit" style="padding:5px 14px;font:inherit;border-radius:4px;cursor:pointer;
+                border:1px solid #9b2c2c;background:#fff;color:#9b2c2c;">Clear list</button>
+        </form>
+    </div>
+    <div class="nodes">
+        {% if values %}
+            {% for v in values %}
+                <div class="node"><div class="node-box">{{ v }}</div></div>
+                {% if not loop.last %}<span class="arrow">&#8594;</span>{% endif %}
+            {% endfor %}
+            <span class="arrow">&#8594;</span>
+            <span class="empty-note">None</span>
+        {% else %}
+            <span class="empty-note">The list is empty.</span>
+        {% endif %}
+    </div>
+</section>
+
+<section class="card">
+    <div class="card-head"><h2>Operations</h2></div>
+    <div class="ops">
+        <div class="op">
+            <h3>Insert at beginning</h3>
+            <form method="post" class="op-row">
+                <input type="hidden" name="action" value="insert_beginning">
+                <input type="text" name="data" placeholder="value" required>
+                <button type="submit">Insert</button>
+            </form>
+        </div>
+        <div class="op">
+            <h3>Insert at end</h3>
+            <form method="post" class="op-row">
+                <input type="hidden" name="action" value="insert_end">
+                <input type="text" name="data" placeholder="value" required>
+                <button type="submit">Insert</button>
+            </form>
+        </div>
+        <div class="op">
+            <h3>Remove at beginning</h3>
+            <form method="post" class="op-row">
+                <input type="hidden" name="action" value="remove_beginning">
+                <button type="submit">Remove</button>
+            </form>
+        </div>
+        <div class="op">
+            <h3>Remove at end</h3>
+            <form method="post" class="op-row">
+                <input type="hidden" name="action" value="remove_end">
+                <button type="submit">Remove</button>
+            </form>
+        </div>
+        <div class="op">
+            <h3>Remove value</h3>
+            <form method="post" class="op-row">
+                <input type="hidden" name="action" value="remove_at">
+                <input type="text" name="data" placeholder="value" required>
+                <button type="submit">Remove</button>
+            </form>
+        </div>
+        <div class="op">
+            <h3>Search</h3>
+            <form method="post" class="op-row">
+                <input type="hidden" name="action" value="search">
+                <input type="text" name="data" placeholder="value" required>
+                <button type="submit">Search</button>
+            </form>
+        </div>
+        <div class="op" style="grid-column: 1 / -1;">
+            <h3>Insert after a node</h3>
+            <form method="post" class="op-row">
+                <input type="hidden" name="action" value="insert_after">
+                <input type="text" name="nodedata" placeholder="after value" required>
+                <input type="text" name="data" placeholder="new value" required>
+                <button type="submit">Insert</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<a class="back" href="/works-list">Back</a>
+{% endblock %}

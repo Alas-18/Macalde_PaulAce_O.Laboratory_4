@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Home Page{% endblock %}
+{% block content %}
+<section class="hero"><h1>Welcome to my WorkingSite</h1></section>
+
+<div class="tiles">
+    <div class="tile">
+        <a class="tile-link" href="/works-list">
+            <div class="tile-head"><h3>Works</h3></div>
+            <div class="tile-body"></div>
+        </a>
+    </div>
+    <div class="tile">
+        <a class="tile-link" href="/profile">
+            <div class="tile-head"><h3>Profile</h3></div>
+            <div class="tile-body"></div>
+        </a>
+    </div>
+</div>
+{% endblock %}

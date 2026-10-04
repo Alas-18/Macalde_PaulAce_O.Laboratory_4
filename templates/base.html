@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="brand" href="/">Home</a>
+        <div class="account">
+            <button id="avatarBtn" class="avatar-btn" type="button" aria-haspopup="true"
+                    aria-expanded="false" aria-label="Open account menu">
+                <img class="pic" id="navPic" alt="">
+            </button>
+            <nav id="menu" class="menu" aria-label="Account menu">
+                <div class="menu-head">
+                    <img class="pic" id="menuPic" alt="">
+                    <strong id="menuName"></strong>
+                </div>
+                <a href="/profile">Profile</a>
+                {% block menu_extra %}{% endblock %}
+                <a href="/profile/personal">Personal Details</a>
+                <a href="/profile/contact">Contact info</a>
+            </nav>
+        </div>
+    </header>
+
+    {% block body %}
+    <main class="home">
+        {% block content %}{% endblock %}
+    </main>
+    {% endblock %}
+
+    <script src="{{ url_for('static', filename='nav.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

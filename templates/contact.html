@@ -1,0 +1,14 @@
+{% extends "profile_base.html" %}
+{% block title %}Contact Info{% endblock %}
+{% block profile_content %}
+<section class="card" id="contact">
+    <div class="card-head">
+        <h2>Contact info</h2>
+        <button class="edit" type="button" data-form="contact">Edit</button>
+    </div>
+    <dl>
+        <dt>Phone</dt> <dd id="outPhone"></dd>
+        <dt>Email</dt> <dd id="outEmail"></dd>
+    </dl>
+</section>
+{% endblock %}

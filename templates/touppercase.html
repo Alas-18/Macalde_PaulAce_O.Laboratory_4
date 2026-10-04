@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}toUpperCase{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>toUpperCase</h1>
+    <p>Convert a string to uppercase</p>
+</section>
+
+<section class="card">
+    <div class="card-head"><h2>Enter a string</h2></div>
+    <form action="/works" method="post" class="op-row">
+        <label for="inputString">String</label>
+        <input type="text" id="inputString" name="inputString">
+        <input type="submit" value="Convert">
+    </form>
+</section>
+
+{% if result %}
+<section class="result">Converted string: {{ result }}</section>
+{% endif %}
+
+<a class="back" href="/works-list">Back</a>
+{% endblock %}

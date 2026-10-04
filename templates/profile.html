@@ -1,0 +1,20 @@
+{% extends "profile_base.html" %}
+{% block title %}Profile Page{% endblock %}
+{% block profile_content %}
+<section class="card" id="student">
+    <div class="card-head">
+        <h2>Student info</h2>
+        <button class="edit" type="button" data-form="student">Edit</button>
+    </div>
+    <dl>
+        <dt>Section</dt> <dd id="outSection"></dd>
+        <dt>Course</dt>  <dd id="outCourse"></dd>
+        <dt>Subject</dt> <dd id="outSubject"></dd>
+    </dl>
+</section>
+
+<section class="motto">
+    <span id="outMotto"></span>
+    <button class="edit" type="button" data-form="motto">Edit</button>
+</section>
+{% endblock %}

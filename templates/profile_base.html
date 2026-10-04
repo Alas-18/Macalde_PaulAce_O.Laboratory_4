@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}">{% endblock %}
+{% block menu_extra %}<button type="button" data-form="profile">Edit profile</button>{% endblock %}
+
+{% block body %}
+<main class="profile">
+    <section class="profile-header">
+        <img id="photo" class="pic" tabindex="0" alt="Profile photo. Click to zoom.">
+        <div>
+            <h1 id="outName"></h1>
+            <p id="outStudentId"></p>
+            <p>Student</p>
+        </div>
+    </section>
+
+    {% block profile_content %}{% endblock %}
+</main>
+
+<dialog id="editDialog">
+    <form id="editForm">
+        <h2 id="editTitle"></h2>
+        <div id="editFields"></div>
+        <div class="actions">
+            <button type="button" class="cancel" id="cancelBtn">Cancel</button>
+            <button type="submit" class="save">Save</button>
+        </div>
+    </form>
+</dialog>
+
+<div id="zoom"><img id="zoomImg" alt="Zoomed profile photo"></div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='profile.js') }}"></script>{% endblock %}

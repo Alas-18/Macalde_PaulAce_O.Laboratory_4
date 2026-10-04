@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Area of a Circle{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='works.css') }}">{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>Area of a Circle</h1>
+    <p>Enter a radius to see the circle and compute its area</p>
+</section>
+
+<section class="card">
+    <div class="circle-layout">
+        <div class="circle-form">
+            <form action="/works/area/circle" method="post" class="op-row" id="circleForm">
+                <label for="radius">Enter a radius</label>
+                <input type="text" id="radius" name="radius" inputmode="decimal" autocomplete="off" value="{{ radius or '' }}">
+                <input type="submit" value="Compute">
+            </form>
+            <div id="errorMsg" class="error-msg">Please enter a number only.</div>
+            {% if error %}
+            <div class="error-msg show">{{ error }}</div>
+            {% endif %}
+        </div>
+        <div class="circle-preview">
+            <svg id="circleSvg" viewBox="0 0 200 200">
+                <circle id="previewCircle" cx="100" cy="100" r="0"></circle>
+                <line id="radiusLine" class="radius-line" x1="100" y1="100" x2="100" y2="100"></line>
+                <circle class="center-dot" cx="100" cy="100" r="3"></circle>
+                <text id="radiusLabel" class="radius-label" x="100" y="100"></text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+{% if result is not none %}
+<section class="result">Area of the circle: {{ result }}</section>
+{% endif %}
+
+<a class="back" href="/works-list">Back</a>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Live circle preview + number-only validation
+    const radiusInput = document.getElementById("radius");
+    const errorMsg = document.getElementById("errorMsg");
+    const previewCircle = document.getElementById("previewCircle");
+    const radiusLine = document.getElementById("radiusLine");
+    const radiusLabel = document.getElementById("radiusLabel");
+    const MAX_DISPLAY_R = 90;
+    const SOFT_K = 60;
+
+    function resetPreview() {
+        previewCircle.setAttribute("r", 0);
+        radiusLine.setAttribute("x2", 100);
+        radiusLine.setAttribute("y2", 100);
+        radiusLabel.textContent = "";
+    }
+
+    function updatePreview() {
+        const raw = radiusInput.value.trim();
+        if (raw === "") { errorMsg.classList.remove("show"); resetPreview(); return; }
+        const value = Number(raw);
+        if (!/^\d*\.?\d*$/.test(raw) || raw === "." || isNaN(value) || value < 0) {
+            errorMsg.textContent = "Please enter numbers only.";
+            errorMsg.classList.add("show");
+            resetPreview();
+            return;
+        }
+        errorMsg.classList.remove("show");
+        const scaled = value === 0 ? 0 : MAX_DISPLAY_R * value / (value + SOFT_K);
+        previewCircle.setAttribute("r", scaled);
+        radiusLine.setAttribute("x2", 100 + scaled);
+        radiusLine.setAttribute("y2", 100);
+        radiusLabel.setAttribute("x", 100 + scaled / 2 - 6);
+        radiusLabel.setAttribute("y", 94);
+        radiusLabel.textContent = "r = " + raw;
+    }
+    radiusInput.addEventListener("input", updatePreview);
+    updatePreview();
+
+    document.getElementById("circleForm").addEventListener("submit", e => {
+        const raw = radiusInput.value.trim();
+        if (raw === "") {
+            e.preventDefault();
+            errorMsg.textContent = "Please enter a radius.";
+            errorMsg.classList.add("show");
+        } else if (!/^\d*\.?\d*$/.test(raw) || raw === "." || Number(raw) < 0) {
+            e.preventDefault();
+            errorMsg.textContent = "Please enter numbers only.";
+            errorMsg.classList.add("show");
+        }
+    });
+</script>
+{% endblock %}
