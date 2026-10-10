@@ -29,3 +29,8 @@
     border: 1px solid #1f4d47; background: #1f4d47; color: #fff; }
 .op button:hover { background: #163a35; }
 @media (max-width: 560px) { .circle-layout, .tri-layout { flex-direction: column; } .ops { grid-template-columns: 1fr; } }
+
+/* Stack (vertical, top-to-bottom) */
+.stack-nodes { flex-direction: column; align-items: flex-start; gap: 6px; }
+.stack-nodes .top-label { font-weight: bold; color: #1f4d47; font-style: normal; margin-bottom: 2px; }
+.stack-nodes .node-box { min-width: 80px; }
