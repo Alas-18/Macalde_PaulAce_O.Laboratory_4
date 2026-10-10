@@ -1,20 +1,20 @@
 # My website(Flask)
 
-Personal portfolio web  built with Flask.
+Personal portfolio web built with Flask.
 
 ## Features
 - Home, Profile, Personal Details and Contact pages
 - Account menu with editable profile and photo
 - Programming works: toUpperCase, Area of a Circle, Area of a Triangle
 - Linked List with a UI for insert, remove, and search
+- Stack (implemented with linked-list nodes) with a UI for push, pop, and peek
 
 ## How to run
 1. Install Python 3 and Flask: `pip install flask`
-2. In the project folder, run: `python app.py`
+2. In the project folder, run: `python main.py`
 3. Open http://127.0.0.1:5000 in your browser
 
 ## Project structure
-- `app.py`: Flask routes
-- `linked_list.py`: linked list implementation
+- `main.py`: Flask routes, plus the LinkedList and Stack implementations
 - `templates/`: HTML pages
 - `static/`: shared CSS and JavaScript
