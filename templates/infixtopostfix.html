@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Infix to Postfix{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='works.css') }}">{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>Infix to Postfix</h1>
+    <p>Enter an infix expression (parentheses allowed) to convert it to postfix notation using a stack</p>
+</section>
+
+<section class="card">
+    <div class="card-head"><h2>Enter an infix expression</h2></div>
+    <form method="post" class="op-row">
+        <label for="expression">Infix expression</label>
+        <input type="text" id="expression" name="expression" placeholder="e.g. A + (B * C)" autocomplete="off"
+               value="{{ expression or '' }}">
+        <input type="submit" value="Convert">
+    </form>
+    <div class="error-msg{% if error %} show{% endif %}">{{ error }}</div>
+</section>
+
+{% if result %}
+<section class="result">Postfix expression: {{ result }}</section>
+{% endif %}
+
+<a class="back" href="/works-list">Back</a>
+{% endblock %}

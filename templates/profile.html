@@ -1,16 +1,27 @@
 {% extends "profile_base.html" %}
 {% block title %}Profile Page{% endblock %}
 {% block profile_content %}
-<section class="card" id="student">
+<section class="card" id="personalInfo">
     <div class="card-head">
-        <h2>Student info</h2>
-        <button class="edit" type="button" data-form="student">Edit</button>
+        <h2>Personal info</h2>
+        <button class="edit" type="button" data-form="personalInfo">Edit</button>
     </div>
     <dl>
-        <dt>Section</dt> <dd id="outSection"></dd>
-        <dt>Course</dt>  <dd id="outCourse"></dd>
-        <dt>Subject</dt> <dd id="outSubject"></dd>
+        <dt>Section</dt>  <dd id="outSection"></dd>
+        <dt>Course</dt>   <dd id="outCourse"></dd>
+        <dt>Subject</dt>  <dd id="outSubject"></dd>
+        <dt>Location</dt> <dd id="outLocation"></dd>
+        <dt>Birthday</dt> <dd id="outBirthday"></dd>
+        <dt>Gender</dt>   <dd id="outGender"></dd>
     </dl>
+</section>
+
+<section class="card" id="aboutMe">
+    <div class="card-head">
+        <h2>About me</h2>
+        <button class="edit" type="button" data-form="aboutMe">Edit</button>
+    </div>
+    <p id="outAboutMe"></p>
 </section>
 
 <section class="motto">

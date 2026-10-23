@@ -1,4 +1,4 @@
-# My website(Flask)
+# My website (Flask)
 
 Personal portfolio web built with Flask.
 
@@ -8,13 +8,18 @@ Personal portfolio web built with Flask.
 - Programming works: toUpperCase, Area of a Circle, Area of a Triangle
 - Linked List with a UI for insert, remove, and search
 - Stack (implemented with linked-list nodes) with a UI for push, pop, and peek
+- Queue (implemented with linked-list nodes) with a UI for enqueue, dequeue, and peek
+- Infix to Postfix converter (Shunting-yard algorithm, using the Stack)
 
 ## How to run
 1. Install Python 3 and Flask: `pip install flask`
-2. In the project folder, run: `python main.py`
+2. In the project folder, run: `python app.py`
 3. Open http://127.0.0.1:5000 in your browser
 
 ## Project structure
-- `main.py`: Flask routes, plus the LinkedList and Stack implementations
+- `app.py`: Flask routes
+- `stack.py`: Stack implementation (linked-list nodes)
+- `queue_ds.py`: Queue implementation (linked-list nodes)
+- `converter.py`: Infix-to-postfix conversion logic (uses `stack.py`)
 - `templates/`: HTML pages
 - `static/`: shared CSS and JavaScript

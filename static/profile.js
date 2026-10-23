@@ -1,12 +1,13 @@
-// Shared by profile.html, personal.html and contact.html. Needs nav.js loaded first.
+// Shared by profile.html and contact.html. Needs nav.js loaded first.
 const KEY = "profileData";
 
-// EDIT YOUR REAL DETAILS HERE (one place for all three profile pages)
+// EDIT YOUR REAL DETAILS HERE (one place for all profile pages)
 const defaults = {
     name: "Your Full Name", studentId: "2025-1241-151",
     section: "Your Section", course: "Your Course", subject: "Your Subject",
     motto: "Write your favorite saying or motto here.", photo: "",
-    location: "", birthday: "", gender: "", phone: "", email: ""
+    location: "", birthday: "", gender: "", phone: "", email: "",
+    aboutMe: "Write a little about yourself here."
 };
 
 const forms = {
@@ -15,17 +16,16 @@ const forms = {
         { key: "studentId", label: "Student ID", type: "text" },
         { key: "photo", label: "Profile picture", type: "file" }
     ]},
-    student: { title: "Edit student info", fields: [
+    personalInfo: { title: "Edit personal info", fields: [
         { key: "section", label: "Section", type: "text" },
         { key: "course", label: "Course", type: "text" },
-        { key: "subject", label: "Subject", type: "text" }
-    ]},
-    motto: { title: "Edit motto", fields: [{ key: "motto", label: "Motto", type: "textarea" }]},
-    personal: { title: "Edit personal details", fields: [
+        { key: "subject", label: "Subject", type: "text" },
         { key: "location", label: "Location", type: "text" },
         { key: "birthday", label: "Birthday", type: "date" },
         { key: "gender", label: "Gender", type: "select", options: ["Male", "Female", "Non-binary", "Prefer not to say"] }
     ]},
+    aboutMe: { title: "Edit about me", fields: [{ key: "aboutMe", label: "About me", type: "textarea" }]},
+    motto: { title: "Edit motto", fields: [{ key: "motto", label: "Motto", type: "textarea" }]},
     contact: { title: "Edit contact info", fields: [
         { key: "phone", label: "Phone number", type: "tel" },
         { key: "email", label: "Email", type: "email" }
@@ -70,6 +70,7 @@ function render() {
     setText("outGender", data.gender, true);
     setText("outPhone", data.phone, true);
     setText("outEmail", data.email, true);
+    setText("outAboutMe", data.aboutMe, true);
     document.querySelectorAll(".pic").forEach(img => { img.src = data.photo || DEFAULT_PHOTO; });
 }
 

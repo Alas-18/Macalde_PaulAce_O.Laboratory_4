@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Queue{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='works.css') }}">{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>Queue</h1>
+    <p>Enqueue and dequeue on a queue implemented with linked-list nodes (FIFO)</p>
+</section>
+
+{% if message %}
+<section class="result">{{ message }}</section>
+{% endif %}
+
+<section class="card">
+    <div class="card-head">
+        <h2>Current queue (front &#8594; back)</h2>
+        <form method="post" style="margin:0">
+            <input type="hidden" name="action" value="reset">
+            <button type="submit" style="padding:5px 14px;font:inherit;border-radius:4px;cursor:pointer;
+                border:1px solid #9b2c2c;background:#fff;color:#9b2c2c;">Clear queue</button>
+        </form>
+    </div>
+    <div class="nodes stack-nodes">
+        {% if values %}
+            <span class="empty-note top-label">FRONT</span>
+            {% for v in values %}
+                <div class="node"><div class="node-box">{{ v }}</div></div>
+            {% endfor %}
+        {% else %}
+            <span class="empty-note">The queue is empty.</span>
+        {% endif %}
+    </div>
+</section>
+
+<section class="card">
+    <div class="card-head"><h2>Operations</h2></div>
+    <div class="ops">
+        <div class="op">
+            <h3>Enqueue</h3>
+            <form method="post" class="op-row">
+                <input type="hidden" name="action" value="enqueue">
+                <input type="text" name="data" placeholder="value" required>
+                <button type="submit">Enqueue</button>
+            </form>
+        </div>
+        <div class="op">
+            <h3>Dequeue</h3>
+            <form method="post" class="op-row">
+                <input type="hidden" name="action" value="dequeue">
+                <button type="submit">Dequeue</button>
+            </form>
+        </div>
+        <div class="op">
+            <h3>Peek</h3>
+            <form method="post" class="op-row">
+                <input type="hidden" name="action" value="peek">
+                <button type="submit">Peek</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<a class="back" href="/works-list">Back</a>
+{% endblock %}

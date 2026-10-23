@@ -1,163 +1,17 @@
 from flask import Flask, render_template, request
 
+from stack import Stack
+from queue import Queue
+from infixtopostfix import infix_to_postfix
+
 app = Flask(__name__)
 
 
-class Node:
-    def __init__(self, data):
-        self.data = data
-        self.next = None
-
-
-class LinkedList:
-    def __init__(self):
-        self.head = None
-        self.tail = None
-
-    def insert_at_beginning(self, data):
-        new_node = Node(data)
-        if self.head:
-            new_node.next = self.head
-            self.head = new_node
-        else:
-            self.head = new_node
-            self.tail = new_node
-
-    def insert_at_end(self, data):
-        new_node = Node(data)
-        if self.head:
-            self.tail.next = new_node
-            self.tail = new_node
-        else:
-            self.tail = new_node
-            self.head = new_node
-
-    def search(self, data):
-        current_node = self.head
-        while current_node:
-            if current_node.data == data:
-                return True
-            current_node = current_node.next
-        return False
-
-    def to_list(self):
-        values = []
-        current_node = self.head
-        while current_node:
-            values.append(current_node.data)
-            current_node = current_node.next
-        return values
-
-    def remove_beginning(self):
-        if not self.head:
-            return None
-        removed_node = self.head
-        self.head = self.head.next
-        if not self.head:
-            self.tail = None
-        return removed_node.data
-
-    def remove_at_end(self):
-        if not self.head:
-            return None
-        if self.head is self.tail:
-            removed_node = self.head
-            self.head = None
-            self.tail = None
-            return removed_node.data
-        current_node = self.head
-        while current_node.next is not self.tail:
-            current_node = current_node.next
-        removed_node = self.tail
-        current_node.next = None
-        self.tail = current_node
-        return removed_node.data
-
-    def remove_at(self, data):
-        if not self.head:
-            return None
-        if self.head.data == data:
-            return self.remove_beginning()
-        previous_node = self.head
-        current_node = self.head.next
-        while current_node:
-            if current_node.data == data:
-                previous_node.next = current_node.next
-                if current_node is self.tail:
-                    self.tail = previous_node
-                return current_node.data
-            previous_node = current_node
-            current_node = current_node.next
-        return None
-
-    def insert_after(self, nodedata, data):
-        current_node = self.head
-        while current_node:
-            if current_node.data == nodedata:
-                new_node = Node(data)
-                new_node.next = current_node.next
-                current_node.next = new_node
-                if current_node is self.tail:
-                    self.tail = new_node
-                return True
-            current_node = current_node.next
-        return False
-
-
-class Node:
-    def __init__(self, data):
-        self.data = data
-        self.next = None
-
-
-class Stack:
-    """
-    Stack implemented using a singly linked list.
-    The head of the list is the TOP of the stack, so push/pop/peek
-    are all O(1) -- no traversal needed.
-    """
-
-    def __init__(self):
-        self.top = None
-        self._size = 0
-
-    def push(self, data):
-        new_node = Node(data)
-        new_node.next = self.top
-        self.top = new_node
-        self._size += 1
-
-    def pop(self):
-        if not self.top:
-            return None
-        popped_node = self.top
-        self.top = self.top.next
-        self._size -= 1
-        return popped_node.data
-
-    def peek(self):
-        if not self.top:
-            return None
-        return self.top.data
-
-    def is_empty(self):
-        return self.top is None
-
-    def size(self):
-        return self._size
-
-    def to_list(self):
-        """Returns values top-to-bottom, e.g. [top, ..., bottom]."""
-        values = []
-        current_node = self.top
-        while current_node:
-            values.append(current_node.data)
-            current_node = current_node.next
-        return values
-
+# ---------------------------------------------------------------------------
 # Shared data structures for the whole app, kept alive in memory while the server runs.
-ll = LinkedList()
+# ---------------------------------------------------------------------------
 st = Stack()
+q = Queue()
 
 
 @app.route('/', methods=['GET', 'POST'])
@@ -168,11 +22,6 @@ def index():
 @app.route('/profile', methods=['GET', 'POST'])
 def profile():
     return render_template('profile.html')
-
-
-@app.route('/profile/personal', methods=['GET', 'POST'])
-def profile_personal():
-    return render_template('personal.html')
 
 
 @app.route('/profile/contact', methods=['GET', 'POST'])
@@ -237,48 +86,21 @@ def atriangle():
     return render_template('triangle.html', result=result, error=error, base=base, height=height)
 
 
-@app.route('/works/linkedlist', methods=['GET', 'POST'])
-def linkedlist():
-    global ll
-    message = None
+@app.route('/works/infixtopostfix', methods=['GET', 'POST'])
+def infixtopostfix():
+    result = None
+    error = None
+    expression = None
     if request.method == 'POST':
-        action = request.form.get('action', '')
-        data = request.form.get('data', '')
-        nodedata = request.form.get('nodedata', '')
-
-        if action == 'insert_beginning':
-            ll.insert_at_beginning(data)
-            message = f'Inserted "{data}" at the beginning.'
-
-        elif action == 'insert_end':
-            ll.insert_at_end(data)
-            message = f'Inserted "{data}" at the end.'
-
-        elif action == 'remove_beginning':
-            removed = ll.remove_beginning()
-            message = f'Removed "{removed}" from the beginning.' if removed is not None else 'The list is already empty.'
-
-        elif action == 'remove_end':
-            removed = ll.remove_at_end()
-            message = f'Removed "{removed}" from the end.' if removed is not None else 'The list is already empty.'
-
-        elif action == 'remove_at':
-            removed = ll.remove_at(data)
-            message = f'Removed "{removed}".' if removed is not None else f'"{data}" was not found.'
-
-        elif action == 'search':
-            found = ll.search(data)
-            message = f'"{data}" was found in the list.' if found else f'"{data}" was not found.'
-
-        elif action == 'insert_after':
-            ok = ll.insert_after(nodedata, data)
-            message = f'Inserted "{data}" after "{nodedata}".' if ok else f'"{nodedata}" was not found.'
-
-        elif action == 'reset':
-            ll = LinkedList()
-            message = 'List cleared.'
-
-    return render_template('linkedlist.html', values=ll.to_list(), message=message)
+        expression = request.form.get('expression', '').strip()
+        if expression == '':
+            error = 'Please enter an infix expression.'
+        else:
+            try:
+                result = infix_to_postfix(expression)
+            except ValueError as e:
+                error = str(e)
+    return render_template('infixtopostfix.html', result=result, error=error, expression=expression)
 
 
 @app.route('/works/stack', methods=['GET', 'POST'])
@@ -309,6 +131,37 @@ def stack():
             message = 'Stack cleared.'
 
     return render_template('stack.html', values=st.to_list(), message=message)
+
+
+@app.route('/works/queue', methods=['GET', 'POST'])
+def queue():
+    global q
+    message = None
+    if request.method == 'POST':
+        action = request.form.get('action', '')
+        data = request.form.get('data', '')
+
+        if action == 'enqueue':
+            if data != '':
+                q.enqueue(data)
+                message = f'Enqueued "{data}" into the queue.'
+            else:
+                message = 'Please enter a value to enqueue.'
+
+        elif action == 'dequeue':
+            dequeued = q.dequeue()
+            message = f'Dequeued "{dequeued}" from the queue.' if dequeued is not None else 'The queue is already empty.'
+
+        elif action == 'peek':
+            front = q.peek()
+            message = f'Front of queue is "{front}".' if front is not None else 'The queue is empty.'
+
+        elif action == 'reset':
+            q = Queue()
+            message = 'Queue cleared.'
+
+    return render_template('queue.html', values=q.to_list(), message=message)
+
 
 if __name__ == "__main__":
     app.run(debug=True)
