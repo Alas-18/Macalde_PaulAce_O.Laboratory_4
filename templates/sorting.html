@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Sorting Algorithm{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='works.css') }}">{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>Sorting Algorithm</h1>
+    <p>Enter a list of numbers and pick an algorithm to watch it sort step by step</p>
+</section>
+
+<section class="card">
+    <div class="card-head"><h2>Enter numbers</h2></div>
+    <form method="post" class="op-row">
+        <label for="numbers">Numbers (comma-separated, 30 max)</label>
+        <input type="text" id="numbers" name="numbers" placeholder="e.g. 5, 3, 8, 1, 9" autocomplete="off"
+               value="{{ numbers_input or '' }}">
+
+        <label for="algorithm">Algorithm</label>
+        <select id="algorithm" name="algorithm">
+            {% for key, pair in algorithms.items() %}
+            <option value="{{ key }}"{% if key == algorithm %} selected{% endif %}>{{ pair[0] }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="submit" value="Sort">
+    </form>
+    <div class="error-msg{% if error %} show{% endif %}">{{ error }}</div>
+</section>
+
+{% if steps %}
+<section class="card">
+    <div class="card-head">
+        <h2>{{ algorithm_name }} &mdash; {{ steps|length }} steps</h2>
+        <div style="display:flex; gap:8px;">
+            <button type="button" id="playBtn" style="padding:6px 14px;font:inherit;border-radius:4px;cursor:pointer;
+                border:1px solid #1f4d47;background:#1f4d47;color:#fff;">Play</button>
+            <button type="button" id="resetBtn" style="padding:6px 14px;font:inherit;border-radius:4px;cursor:pointer;
+                border:1px solid #1f4d47;background:#fff;color:#1f4d47;">Reset</button>
+        </div>
+    </div>
+
+    <div id="barChart" style="display:flex; align-items:flex-end; gap:4px; height:220px; padding:8px 0;"></div>
+
+    <div style="display:flex; align-items:center; gap:12px; margin-top:10px;">
+        <input type="range" id="stepSlider" min="0" value="0" style="flex:1;">
+        <span id="stepLabel" style="font-weight:bold; color:#1f4d47; min-width:90px; text-align:right;">Step 0</span>
+    </div>
+</section>
+
+<section class="result">
+    Sorted with {{ algorithm_name }}: {{ result|join(', ') }}
+</section>
+{% endif %}
+
+<a class="back" href="/works-list">Back</a>
+{% endblock %}
+
+{% block scripts %}
+{% if steps %}
+<script>
+(function () {
+    const steps = {{ steps|tojson }};
+    const original = {{ original|tojson }};
+
+    const chart = document.getElementById("barChart");
+    const slider = document.getElementById("stepSlider");
+    const stepLabel = document.getElementById("stepLabel");
+    const playBtn = document.getElementById("playBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    slider.max = steps.length - 1;
+
+    const maxVal = Math.max(...original.map(Math.abs), 1);
+    let playing = false;
+    let timer = null;
+
+    function render(stepIndex) {
+        const step = steps[stepIndex];
+        const arr = step.array;
+        const compare = step.compare || [];
+
+        chart.innerHTML = "";
+        arr.forEach((value, i) => {
+            const bar = document.createElement("div");
+            const heightPct = Math.max(6, (Math.abs(value) / maxVal) * 100);
+            const isActive = compare.includes(i);
+
+            bar.style.flex = "1";
+            bar.style.height = heightPct + "%";
+            bar.style.minWidth = "6px";
+            bar.style.borderRadius = "4px 4px 0 0";
+            bar.style.background = isActive ? "#f2c14e" : "#1f4d47";
+            bar.style.position = "relative";
+            bar.style.transition = "height 0.15s ease, background 0.15s ease";
+            bar.title = value;
+
+            if (arr.length <= 20) {
+                const label = document.createElement("span");
+                label.textContent = value;
+                label.style.position = "absolute";
+                label.style.top = "-20px";
+                label.style.left = "50%";
+                label.style.transform = "translateX(-50%)";
+                label.style.fontSize = "0.75rem";
+                label.style.color = "#1f4d47";
+                label.style.fontWeight = "bold";
+                bar.appendChild(label);
+            }
+            chart.appendChild(bar);
+        });
+
+        stepLabel.textContent = "Step " + stepIndex + " / " + (steps.length - 1);
+        slider.value = stepIndex;
+    }
+
+    function stopPlaying() {
+        playing = false;
+        playBtn.textContent = "Play";
+        if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    function startPlaying() {
+        if (parseInt(slider.value, 10) >= steps.length - 1) {
+            slider.value = 0;
+        }
+        playing = true;
+        playBtn.textContent = "Pause";
+        timer = setInterval(() => {
+            const next = parseInt(slider.value, 10) + 1;
+            if (next > steps.length - 1) { stopPlaying(); return; }
+            render(next);
+        }, 180);
+    }
+
+    slider.addEventListener("input", () => {
+        stopPlaying();
+        render(parseInt(slider.value, 10));
+    });
+
+    playBtn.addEventListener("click", () => {
+        if (playing) stopPlaying(); else startPlaying();
+    });
+
+    resetBtn.addEventListener("click", () => {
+        stopPlaying();
+        render(0);
+    });
+
+    render(0);
+})();
+</script>
+{% endif %}
+{% endblock %}

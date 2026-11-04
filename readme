@@ -3,13 +3,14 @@
 Personal portfolio web built with Flask.
 
 ## Features
-- Home, Profile, Personal Details and Contact pages
-- Account menu with editable profile and photo
+- Home, Profile, and Contact info pages
+- Account menu with editable profile, photo, personal info, and an About Me section
 - Programming works: toUpperCase, Area of a Circle, Area of a Triangle
-- Linked List with a UI for insert, remove, and search
 - Stack (implemented with linked-list nodes) with a UI for push, pop, and peek
 - Queue (implemented with linked-list nodes) with a UI for enqueue, dequeue, and peek
 - Infix to Postfix converter (Shunting-yard algorithm, using the Stack)
+- Sorting Algorithm visualizer (Bubble, Selection, Insertion, Merge, Quick Sort) with step-by-step animation
+- Sorting Algorithms Research reference page
 
 ## How to run
 1. Install Python 3 and Flask: `pip install flask`
@@ -19,7 +20,8 @@ Personal portfolio web built with Flask.
 ## Project structure
 - `app.py`: Flask routes
 - `stack.py`: Stack implementation (linked-list nodes)
-- `queue_ds.py`: Queue implementation (linked-list nodes)
-- `converter.py`: Infix-to-postfix conversion logic (uses `stack.py`)
+- `queue.py`: Queue implementation (linked-list nodes)
+- `infixtopostfix.py`: Infix-to-postfix conversion logic (uses `stack.py`)
+- `sorting.py`: Sorting algorithm implementations with step-by-step tracing
 - `templates/`: HTML pages
 - `static/`: shared CSS and JavaScript

@@ -3,6 +3,7 @@ from flask import Flask, render_template, request
 from stack import Stack
 from queue import Queue
 from infixtopostfix import infix_to_postfix
+from sorting import ALGORITHMS
 
 app = Flask(__name__)
 
@@ -161,6 +162,55 @@ def queue():
             message = 'Queue cleared.'
 
     return render_template('queue.html', values=q.to_list(), message=message)
+
+
+@app.route('/works/sorting', methods=['GET', 'POST'])
+def sorting():
+    result = None
+    error = None
+    numbers_input = None
+    algorithm = 'bubble'
+    algorithm_name = None
+    steps = None
+    original = None
+
+    if request.method == 'POST':
+        numbers_input = request.form.get('numbers', '').strip()
+        algorithm = request.form.get('algorithm', 'bubble')
+
+        if algorithm not in ALGORITHMS:
+            error = 'Please choose a valid sorting algorithm.'
+        elif numbers_input == '':
+            error = 'Please enter a list of numbers, separated by commas.'
+        else:
+            try:
+                values = [float(x.strip()) for x in numbers_input.split(',') if x.strip() != '']
+                if not values:
+                    raise ValueError
+                # Show whole numbers without a trailing ".0"
+                values = [int(v) if v.is_integer() else v for v in values]
+            except ValueError:
+                error = 'Please enter numbers only, separated by commas (e.g. 5, 3, 8, 1).'
+            else:
+                if len(values) > 30:
+                    error = 'Please enter 30 numbers or fewer so the animation stays readable.'
+                else:
+                    algorithm_name, sort_func = ALGORITHMS[algorithm]
+                    result, steps = sort_func(values)
+                    original = values
+
+    if algorithm_name is None:
+        algorithm_name = ALGORITHMS[algorithm][0]
+
+    return render_template('sorting.html', result=result, error=error,
+                            numbers_input=numbers_input, algorithm=algorithm,
+                            algorithm_name=algorithm_name, algorithms=ALGORITHMS,
+                            steps=steps, original=original)
+
+
+@app.route('/works/sorting-research', methods=['GET', 'POST'])
+def sorting_research():
+    return render_template('sortingresearch.html')
 
 
 if __name__ == "__main__":

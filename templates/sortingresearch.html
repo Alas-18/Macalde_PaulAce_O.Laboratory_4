@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Sorting Algorithms Research{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='works.css') }}">{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>Sorting Algorithms Research</h1>
+    <p>A quick reference on the five classic sorting algorithms</p>
+</section>
+
+<section class="card">
+    <div class="card-head"><h2>Time &amp; space complexity</h2></div>
+    <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr style="background:#1f4d47; color:#fff;">
+                    <th style="padding:8px; text-align:left;">Algorithm</th>
+                    <th style="padding:8px; text-align:left;">Best</th>
+                    <th style="padding:8px; text-align:left;">Average</th>
+                    <th style="padding:8px; text-align:left;">Worst</th>
+                    <th style="padding:8px; text-align:left;">Space</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td style="padding:8px; border-bottom:1px solid #e3eae8;">Bubble Sort</td><td style="padding:8px; border-bottom:1px solid #e3eae8;">O(n)</td><td style="padding:8px; border-bottom:1px solid #e3eae8;">O(n&sup2;)</td><td style="padding:8px; border-bottom:1px solid #e3eae8;">O(n&sup2;)</td><td style="padding:8px; border-bottom:1px solid #e3eae8;">O(1)</td></tr>
+                <tr><td style="padding:8px; border-bottom:1px solid #e3eae8;">Selection Sort</td><td style="padding:8px; border-bottom:1px solid #e3eae8;">O(n&sup2;)</td><td style="padding:8px; border-bottom:1px solid #e3eae8;">O(n&sup2;)</td><td style="padding:8px; border-bottom:1px solid #e3eae8;">O(n&sup2;)</td><td style="padding:8px; border-bottom:1px solid #e3eae8;">O(1)</td></tr>
+                <tr><td style="padding:8px; border-bottom:1px solid #e3eae8;">Insertion Sort</td><td style="padding:8px; border-bottom:1px solid #e3eae8;">O(n)</td><td style="padding:8px; border-bottom:1px solid #e3eae8;">O(n&sup2;)</td><td style="padding:8px; border-bottom:1px solid #e3eae8;">O(n&sup2;)</td><td style="padding:8px; border-bottom:1px solid #e3eae8;">O(1)</td></tr>
+                <tr><td style="padding:8px; border-bottom:1px solid #e3eae8;">Merge Sort</td><td style="padding:8px; border-bottom:1px solid #e3eae8;">O(n log n)</td><td style="padding:8px; border-bottom:1px solid #e3eae8;">O(n log n)</td><td style="padding:8px; border-bottom:1px solid #e3eae8;">O(n log n)</td><td style="padding:8px; border-bottom:1px solid #e3eae8;">O(n)</td></tr>
+                <tr><td style="padding:8px;">Quick Sort</td><td style="padding:8px;">O(n log n)</td><td style="padding:8px;">O(n log n)</td><td style="padding:8px;">O(n&sup2;)</td><td style="padding:8px;">O(log n)</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="card">
+    <div class="card-head"><h2>Bubble Sort</h2></div>
+    <p>Repeatedly steps through the list comparing adjacent elements and swapping them when they're out of
+       order, until a full pass makes no swaps. Simple to understand, but slow on large lists &mdash; best
+       suited to small datasets or teaching the concept.</p>
+</section>
+
+<section class="card">
+    <div class="card-head"><h2>Selection Sort</h2></div>
+    <p>Splits the list into a sorted part and an unsorted part. On each pass it finds the smallest value in
+       the unsorted part and swaps it into place at the front. Not great for large lists, but useful when
+       memory is tight or when minimizing the number of swaps matters.</p>
+</section>
+
+<section class="card">
+    <div class="card-head"><h2>Insertion Sort</h2></div>
+    <p>Builds the sorted list one element at a time, taking each new value and inserting it into the
+       correct spot among the already-sorted elements. Works well on small or nearly-sorted lists, and
+       needs very little extra memory.</p>
+</section>
+
+<section class="card">
+    <div class="card-head"><h2>Merge Sort</h2></div>
+    <p>A divide-and-conquer algorithm: splits the list in half recursively down to single elements, then
+       merges the halves back together in sorted order. Reliable O(n log n) performance and stable, which
+       makes it a good fit for large datasets, at the cost of extra memory for merging.</p>
+</section>
+
+<section class="card">
+    <div class="card-head"><h2>Quick Sort</h2></div>
+    <p>Also divide-and-conquer: picks a pivot element, partitions the rest into values less than and
+       greater than the pivot, then recursively sorts each partition. Usually very fast in practice
+       (O(n log n) on average) and space-efficient, though a poor pivot choice can degrade it to O(n&sup2;).</p>
+</section>
+
+<section class="card">
+    <div class="card-head"><h2>Choosing an algorithm</h2></div>
+    <ul>
+        <li><strong>Small lists:</strong> insertion sort or bubble sort are simplest.</li>
+        <li><strong>Large lists:</strong> merge sort or quick sort, for their O(n log n) average performance.</li>
+        <li><strong>Memory-constrained:</strong> quick sort generally has a smaller footprint than merge sort.</li>
+        <li><strong>Stability needed:</strong> merge sort is stable; standard quick sort is not.</li>
+    </ul>
+</section>
+
+<a class="back" href="/works-list">Back</a>
+{% endblock %}
