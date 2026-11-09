@@ -4,6 +4,7 @@ from stack import Stack
 from queue import Queue
 from infixtopostfix import infix_to_postfix
 from sorting import ALGORITHMS
+from binarytree import BinaryTree
 
 app = Flask(__name__)
 
@@ -13,6 +14,7 @@ app = Flask(__name__)
 # ---------------------------------------------------------------------------
 st = Stack()
 q = Queue()
+bt = BinaryTree()
 
 
 @app.route('/', methods=['GET', 'POST'])
@@ -187,7 +189,6 @@ def sorting():
                 values = [float(x.strip()) for x in numbers_input.split(',') if x.strip() != '']
                 if not values:
                     raise ValueError
-                # Show whole numbers without a trailing ".0"
                 values = [int(v) if v.is_integer() else v for v in values]
             except ValueError:
                 error = 'Please enter numbers only, separated by commas (e.g. 5, 3, 8, 1).'
@@ -211,6 +212,61 @@ def sorting():
 @app.route('/works/sorting-research', methods=['GET', 'POST'])
 def sorting_research():
     return render_template('sortingresearch.html')
+
+
+def _parse_key(raw):
+    """Numbers sort/compare as numbers; anything else stays a string."""
+    raw = raw.strip()
+    try:
+        value = float(raw)
+        return int(value) if value.is_integer() else value
+    except ValueError:
+        return raw
+
+
+@app.route('/works/binarytree', methods=['GET', 'POST'])
+def binarytree():
+    global bt
+    message = None
+    if request.method == 'POST':
+        action = request.form.get('action', '')
+        data = request.form.get('data', '').strip()
+
+        if action == 'insert':
+            if data != '':
+                key = _parse_key(data)
+                bt.insert(key)
+                message = f'Inserted "{key}".'
+            else:
+                message = 'Please enter a value to insert.'
+
+        elif action == 'search':
+            if data != '':
+                key = _parse_key(data)
+                found = bt.contains(key)
+                message = f'"{key}" was found in the tree.' if found else f'"{key}" was not found.'
+            else:
+                message = 'Please enter a value to search for.'
+
+        elif action == 'delete':
+            if data != '':
+                key = _parse_key(data)
+                if bt.contains(key):
+                    bt.delete(key)
+                    message = f'Deleted "{key}".'
+                else:
+                    message = f'"{key}" was not found, nothing deleted.'
+            else:
+                message = 'Please enter a value to delete.'
+
+        elif action == 'reset':
+            bt = BinaryTree()
+            message = 'Tree cleared.'
+
+    return render_template('binarytree.html', message=message,
+                            levels=bt.levels(), is_empty=bt.is_empty(),
+                            postorder=bt.postorder_list(), inorder=bt.inorder_list(),
+                            preorder=bt.preorder_list())
 
 
 if __name__ == "__main__":

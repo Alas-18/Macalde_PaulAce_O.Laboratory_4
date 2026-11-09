@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Binary Tree{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='works.css') }}">{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>Binary Tree</h1>
+    <p>Insert, search, and delete on a binary search tree</p>
+</section>
+
+{% if message %}
+<section class="result">{{ message }}</section>
+{% endif %}
+
+<section class="card">
+    <div class="card-head">
+        <h2>Current tree (level by level)</h2>
+        <form method="post" style="margin:0">
+            <input type="hidden" name="action" value="reset">
+            <button type="submit" style="padding:5px 14px;font:inherit;border-radius:4px;cursor:pointer;
+                border:1px solid #9b2c2c;background:#fff;color:#9b2c2c;">Clear tree</button>
+        </form>
+    </div>
+
+    {% if is_empty %}
+        <span class="empty-note">The tree is empty.</span>
+    {% else %}
+        <div style="display:flex; flex-direction:column; align-items:center; gap:14px;">
+            {% for level in levels %}
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                {% for key in level %}
+                    {% if key is not none %}
+                    <div class="node-box" style="min-width:40px;">{{ key }}</div>
+                    {% else %}
+                    <div class="node-box" style="min-width:40px; background:transparent; border:1px dashed #aab8b5; color:#aab8b5;">&mdash;</div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</section>
+
+{% if not is_empty %}
+<section class="card">
+    <div class="card-head"><h2>Traversals</h2></div>
+    <dl>
+        <dt>Pre-order</dt>  <dd>{{ preorder|join(', ') }}</dd>
+        <dt>In-order</dt>   <dd>{{ inorder|join(', ') }}</dd>
+        <dt>Post-order</dt> <dd>{{ postorder|join(', ') }}</dd>
+    </dl>
+</section>
+{% endif %}
+
+<section class="card">
+    <div class="card-head"><h2>Operations</h2></div>
+    <div class="ops">
+        <div class="op">
+            <h3>Insert</h3>
+            <form method="post" class="op-row">
+                <input type="hidden" name="action" value="insert">
+                <input type="text" name="data" placeholder="value" required>
+                <button type="submit">Insert</button>
+            </form>
+        </div>
+        <div class="op">
+            <h3>Search</h3>
+            <form method="post" class="op-row">
+                <input type="hidden" name="action" value="search">
+                <input type="text" name="data" placeholder="value" required>
+                <button type="submit">Search</button>
+            </form>
+        </div>
+        <div class="op">
+            <h3>Delete</h3>
+            <form method="post" class="op-row">
+                <input type="hidden" name="action" value="delete">
+                <input type="text" name="data" placeholder="value" required>
+                <button type="submit">Delete</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<a class="back" href="/works-list">Back</a>
+{% endblock %}

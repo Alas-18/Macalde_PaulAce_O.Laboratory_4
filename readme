@@ -11,6 +11,7 @@ Personal portfolio web built with Flask.
 - Infix to Postfix converter (Shunting-yard algorithm, using the Stack)
 - Sorting Algorithm visualizer (Bubble, Selection, Insertion, Merge, Quick Sort) with step-by-step animation
 - Sorting Algorithms Research reference page
+- Binary Tree with a UI for insert, search, and delete, plus pre/in/post-order traversals
 
 ## How to run
 1. Install Python 3 and Flask: `pip install flask`
@@ -23,5 +24,6 @@ Personal portfolio web built with Flask.
 - `queue.py`: Queue implementation (linked-list nodes)
 - `infixtopostfix.py`: Infix-to-postfix conversion logic (uses `stack.py`)
 - `sorting.py`: Sorting algorithm implementations with step-by-step tracing
+- `binarytree.py`: Binary tree implementation (search, post_traversal, delete_node, plus insert and other traversals)
 - `templates/`: HTML pages
 - `static/`: shared CSS and JavaScript
